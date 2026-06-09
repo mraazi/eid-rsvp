@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP — Eid Al-Adha Celebration &amp; Gathering</title>
+<meta name="description" content="You're invited to our Eid Al-Adha Celebration & Gathering. Saturday, 13 June 2026, 12pm–3pm, Bukit Jelutong, Shah Alam. Please RSVP.">
+
+<!-- ============================================================
+     Fonts
+============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* palette pulled from the poster */
+  --lime:        #8cbf26;
+  --lime-bright: #a6d639;
+  --olive:       #4f6b1e;
+  --olive-deep:  #3a5214;
+  --cream:       #f4f7e8;
+  --cream-card:  #ffffff;
+  --leaf-soft:   #eef4d8;
+  --ink:         #36421f;
+  --muted:       #6f7d51;
+  --coral:       #e8654a;   /* the floral accent red/orange */
+  --shadow:      0 18px 40px -18px rgba(58,82,20,.45);
+  --radius:      26px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(166,214,57,.35), transparent 38%),
+    radial-gradient(circle at 88% 4%, rgba(166,214,57,.30), transparent 34%),
+    linear-gradient(180deg, #dfe9bf 0%, var(--cream) 22%, var(--cream) 100%);
+  background-attachment:fixed;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* subtle moroccan-tile texture echoing the poster background */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  opacity:.06;
+  background-image:radial-gradient(circle at 1px 1px, var(--olive) 1.4px, transparent 0);
+  background-size:26px 26px;
+}
+
+.wrap{
+  position:relative; z-index:1;
+  max-width:560px;
+  margin:0 auto;
+  padding:28px 18px 64px;
+}
+
+/* ---------- Hero / poster ---------- */
+.hero{ text-align:center; margin-bottom:8px; }
+.poster{
+  width:100%;
+  max-width:420px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  display:block;
+  margin:0 auto;
+  border:6px solid #fff;
+}
+
+/* decorative kicker */
+.kicker{
+  display:inline-block;
+  margin:26px 0 2px;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  font-size:.72rem;
+  color:var(--olive);
+}
+.title{
+  font-family:'Fraunces',serif;
+  font-weight:700;
+  font-size:clamp(2rem, 8vw, 3rem);
+  line-height:1.02;
+  color:var(--olive-deep);
+  margin:.1em 0 .15em;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.subtitle{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:clamp(1.05rem,4.4vw,1.4rem);
+  color:var(--lime);
+  margin:0 0 6px;
+  letter-spacing:.01em;
+}
+.divider{
+  width:84px; height:3px; border:0; margin:18px auto 0;
+  background:linear-gradient(90deg,transparent,var(--lime),transparent);
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--cream-card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:26px 24px;
+  margin:26px 0;
+  border:1px solid rgba(140,191,38,.18);
+}
+
+.details .row{
+  display:flex; align-items:flex-start; gap:16px;
+  padding:14px 0;
+  border-bottom:1px dashed rgba(140,191,38,.35);
+}
+.details .row:last-child{ border-bottom:0; }
+.ic{
+  flex:0 0 44px; height:44px; width:44px;
+  display:grid; place-items:center;
+  background:var(--leaf-soft);
+  border-radius:14px;
+  color:var(--olive);
+}
+.ic svg{ width:22px; height:22px; }
+.row .label{
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); font-weight:600; margin-bottom:1px;
+}
+.row .value{ font-size:1.05rem; font-weight:600; color:var(--ink); }
+.row .value small{ display:block; font-weight:400; color:var(--muted); font-size:.85rem; }
+
+.map-links{
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;
+}
+.btn{
+  flex:1 1 auto;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  text-decoration:none;
+  font-weight:600; font-size:.95rem;
+  padding:12px 18px; border-radius:14px;
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn svg{ width:18px; height:18px; }
+.btn-primary{ background:var(--lime); color:#fff; box-shadow:0 8px 18px -8px rgba(140,191,38,.9); }
+.btn-primary:hover{ background:var(--olive); transform:translateY(-2px); }
+.btn-ghost{ background:var(--leaf-soft); color:var(--olive-deep); }
+.btn-ghost:hover{ background:#e2ecc4; transform:translateY(-2px); }
+
+/* ---------- RSVP section ---------- */
+.rsvp-head{ text-align:center; margin:42px 0 4px; }
+.rsvp-head h2{
+  font-family:'Fraunces',serif; font-weight:700;
+  font-size:clamp(1.6rem,6vw,2.2rem); color:var(--olive-deep);
+  margin:0;
+}
+.rsvp-head p{ color:var(--muted); margin:6px 0 0; font-size:.98rem; }
+
+.form-card{ padding:14px; }
+.form-frame{
+  width:100%;
+  min-height:920px;
+  border:0;
+  border-radius:16px;
+  background:var(--leaf-soft);
+}
+
+/* placeholder shown until the Google Form URL is added */
+.placeholder{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  min-height:340px; padding:30px;
+  border:2px dashed var(--lime);
+  border-radius:16px;
+  background:var(--leaf-soft);
+  color:var(--olive-deep);
+}
+.placeholder svg{ width:46px; height:46px; margin-bottom:14px; color:var(--lime); }
+.placeholder strong{ font-size:1.05rem; }
+.placeholder code{
+  display:inline-block; margin-top:10px;
+  background:#fff; padding:4px 9px; border-radius:8px;
+  font-size:.82rem; color:var(--coral);
+}
+
+/* ---------- Footer ---------- */
+.footer{
+  text-align:center; margin-top:36px; color:var(--muted); font-size:.9rem;
+}
+.footer .salam{
+  font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem;
+  color:var(--olive); margin-bottom:6px;
+}
+
+@media (max-width:480px){
+  .map-links{ flex-direction:column; }
+  .card{ padding:22px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <img class="poster" src="poster.jpg" alt="Eid Al-Adha Celebration & Gathering invitation poster">
+    <div class="kicker">You Are Invited</div>
+    <h1 class="title">Eid Al-Adha</h1>
+    <div class="subtitle">Celebration &amp; Gathering</div>
+    <hr class="divider">
+  </header>
+
+  <!-- ===================== EVENT DETAILS ===================== -->
+  <section class="card details" aria-label="Event details">
+    <div class="row">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </span>
+      <div>
+        <div class="label">Date</div>
+        <div class="value">Saturday, 13 June 2026</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <div>
+        <div class="label">Time</div>
+        <div class="value">12:00 PM – 3:00 PM</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </span>
+      <div>
+        <div class="label">Venue</div>
+        <div class="value">59, Jalan Birai U8/54B
+          <small>Bukit Jelutong, Shah Alam · Waze: Trilia Residence Bukit Jelutong</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-links">
+      <a class="btn btn-primary" href="https://waze.com/ul?q=Trilia%20Residence%20Bukit%20Jelutong" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/><path d="M9 15c1.5 1.2 4.5 1.2 6 0"/></svg>
+        Open in Waze
+      </a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=59%2C%20Jalan%20Birai%20U8%2F54B%2C%20Bukit%20Jelutong%2C%20Shah%20Alam" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== RSVP ===================== -->
+  <div class="rsvp-head">
+    <h2>Kindly RSVP</h2>
+    <p>Let us know if you can join us — please respond by 12 June 2026.</p>
+  </div>
+
+  <section class="card form-card" aria-label="RSVP form">
+
+    <iframe
+      class="form-frame"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSeYD2z41t5J-rOr7lPN7mlra7NUf8E-5ji9l1Tj_4ucs0HcbA/viewform?embedded=true"
+      title="Eid Al-Adha RSVP form"
+      loading="lazy">
+      Loading the RSVP form…
+    </iframe>
+
+  </section>
+
+</div>
+</body>
+</html>
