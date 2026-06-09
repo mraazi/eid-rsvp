@@ -149,10 +149,17 @@ body::before{
   transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
 .btn svg{ width:18px; height:18px; }
+.btn img.logo{ height:22px; width:auto; display:block; }
 .btn-primary{ background:var(--lime); color:#fff; box-shadow:0 8px 18px -8px rgba(140,191,38,.9); }
 .btn-primary:hover{ background:var(--olive); transform:translateY(-2px); }
 .btn-ghost{ background:var(--leaf-soft); color:var(--olive-deep); }
 .btn-ghost:hover{ background:#e2ecc4; transform:translateY(-2px); }
+.btn-map{
+  background:#fff; color:var(--ink);
+  border:1px solid rgba(140,191,38,.45);
+  box-shadow:0 6px 16px -10px rgba(58,82,20,.5);
+}
+.btn-map:hover{ background:var(--leaf-soft); transform:translateY(-2px); }
 
 /* ---------- RSVP section ---------- */
 .rsvp-head{ text-align:center; margin:42px 0 4px; }
@@ -257,7 +264,7 @@ body::before{
         <div class="name">Press play to set the mood 🌙</div>
       </div>
     </div>
-    <audio controls preload="none" loop>
+    <audio id="nasheed" controls preload="auto" loop>
       <source src="nn.m4a" type="audio/mp4">
       Your browser doesn&rsquo;t support audio playback.
     </audio>
@@ -298,12 +305,12 @@ body::before{
     </div>
 
     <div class="map-links">
-      <a class="btn btn-primary" href="https://waze.com/ul?q=Trilia%20Residence%20Bukit%20Jelutong" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/><path d="M9 15c1.5 1.2 4.5 1.2 6 0"/></svg>
+      <a class="btn btn-map" href="https://waze.com/ul?q=Trilia%20Residence%20Bukit%20Jelutong" target="_blank" rel="noopener">
+        <img class="logo" src="waze.svg" alt="" width="22" height="22">
         Open in Waze
       </a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=59%2C%20Jalan%20Birai%20U8%2F54B%2C%20Bukit%20Jelutong%2C%20Shah%20Alam" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=59%2C%20Jalan%20Birai%20U8%2F54B%2C%20Bukit%20Jelutong%2C%20Shah%20Alam" target="_blank" rel="noopener">
+        <img class="logo" src="gmaps.svg" alt="" width="22" height="22">
         Google Maps
       </a>
     </div>
@@ -328,5 +335,25 @@ body::before{
   </section>
 
 </div>
+
+<script>
+  // Autoplay the nasheed on the visitor's first interaction with the page
+  // (browsers block sound until there's a user gesture — no play button needed).
+  (function () {
+    var audio = document.getElementById('nasheed');
+    if (!audio) return;
+    var gestures = ['touchstart', 'pointerdown', 'click', 'keydown'];
+    function cleanup() { gestures.forEach(function (e) { document.removeEventListener(e, start); }); }
+    function start() {
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(cleanup).catch(function () { /* try again on the next gesture */ });
+      } else {
+        cleanup();
+      }
+    }
+    gestures.forEach(function (e) { document.addEventListener(e, start, { passive: true }); });
+  })();
+</script>
 </body>
 </html>
